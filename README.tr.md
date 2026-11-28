@@ -1,0 +1,126 @@
+<p align="center">
+  <img src="assets/logo.png" alt="SystemPulse — macOS için ücretsiz sistem monitörü" width="620">
+</p>
+
+<h1 align="center">SystemPulse — macOS için sistem monitörü</h1>
+
+<p align="center">
+  <b>Mac'inizin işlemci, bellek, GPU, sıcaklık, ağ hızı, pil ve disk durumunu tek bakışta görün.</b><br>
+  Ücretsiz, hafif, yerel bir menü çubuğu uygulaması. Her şey tek pencerede; menü çubuğunda neyin görüneceğini siz seçersiniz.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg"><img src="https://img.shields.io/badge/Download-SystemPulse.dmg-4F7BFF?style=for-the-badge&logo=apple&logoColor=white" alt="Download SystemPulse for macOS"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mcozcan/SystemPulse/releases"><img src="https://img.shields.io/github/downloads/mcozcan/SystemPulse/total?label=downloads&color=22E3FF" alt="Total downloads"></a>
+  <a href="https://github.com/mcozcan/SystemPulse/releases/latest"><img src="https://img.shields.io/github/v/release/mcozcan/SystemPulse?label=version&color=4F7BFF" alt="Latest version"></a>
+  <a href="https://github.com/mcozcan/SystemPulse/stargazers"><img src="https://img.shields.io/github/stars/mcozcan/SystemPulse?color=C06BFF" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/macOS-15%2B-0b1020?logo=apple&logoColor=white" alt="macOS 15 or later">
+  <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-4F7BFF" alt="Universal: Apple Silicon and Intel">
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20TR%20%7C%20DE%20%7C%20ES%20%7C%20FR-22E3FF" alt="İngilizce, Türkçe, Almanca, İspanyolca, Fransızca">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="#kurulum">Kurulum</a> · <a href="#nasıl-kullanılır">Nasıl kullanılır</a>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/dashboard.png" alt="SystemPulse ana pencere: işlemci, bellek, GPU, disk, ağ ve en çok kaynak kullanan uygulamalar" width="860">
+</p>
+
+## Neden SystemPulse
+
+- **Her şey tek yerde.** Çekirdek başına işlemci yükü, bellek basıncı, GPU, sıcaklıklar, ağ ve disk hızı, pil sağlığı, en çok kaynak kullanan uygulamalar.
+- **Menü çubuğu sizin seçiminiz.** Yalnızca istediğiniz değerleri gösterin; tek renk ya da renkli. Değerler yerinden oynamaz.
+- **Gerektiğinde uyarır.** İşlemci, sıcaklık, bellek ya da disk belirlediğiniz sınırı geçince bildirim gelir.
+- **Hafif ve gizli.** Küçük, yerel bir uygulama. Her şeyi bilgisayarınızdan okur, internete bağlanmaz.
+- **Ücretsiz.** Hesap, abonelik, reklam yok.
+
+## Neleri gösterir
+
+| | |
+| --- | --- |
+| **İşlemci** | Toplam ve çekirdek başına yük, performans ve verimlilik çekirdekleri, en yüksek saat hızı, yük ortalaması |
+| **Bellek** | Uygulama, kablolu, sıkıştırılmış ve önbellek kullanımı, bellek basıncı |
+| **GPU** | Anlık kullanım |
+| **Disk** | Dolu ve boş alan |
+| **Ağ** | İndirme ve yükleme hızı, açılıştan beri toplam |
+| **En çok kullananlar** | İşlemciyi veya belleği en çok kullanan sekiz uygulama |
+| **Sıcaklıklar** | İşlemci, GPU, SSD ve pil, derece olarak (Apple Silicon) |
+| **Pil** | Şarj, kalan süre, güç tüketimi, sıcaklık, döngü sayısı |
+| **Disk etkinliği** | Anlık okuma ve yazma hızı |
+| **Bağlantı** | Wi-Fi veya Ethernet, yerel IP, sinyal gücü, bağlantı hızı |
+| **Fanlar** | Fanı olan Mac'lerde devir sayısı |
+| **Donanım** | Model, çip, ekranlar, depolama, pil sağlığı |
+
+<p align="center">
+  <img src="assets/screenshots/details.png" alt="Pil, disk etkinliği ve bağlantı kartları" width="860">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/hardware.png" alt="Donanım ayrıntıları" width="860">
+</p>
+
+## Menü çubuğu sizin seçiminiz
+
+SystemPulse menü çubuğunda durur ve pencereyi kapatsanız da çalışmaya devam eder. Görmek istediğiniz değerleri seçersiniz; her değerin kendi simgesi vardır.
+
+<p align="center">
+  <img src="assets/screenshots/menubar.png" alt="Menü çubuğu göstergesi" width="640">
+</p>
+
+| Simge | Değer |
+| --- | --- |
+| Çip | İşlemci yükü |
+| Bellek modülü | Kullanılan bellek, yüzde ya da miktar olarak (örneğin 5.7 GB) |
+| Küp | GPU yükü |
+| Sürücü | Boş disk alanı |
+| Oklar | İndirme ve yükleme hızı |
+| Pil | Şarj |
+| Termometre | İşlemci sıcaklığı |
+| Fan | Fan hızı |
+
+Değerler sabit genişlikte durur, menü çubuğu kaymaz. **Tek renk** (menü çubuğuna uyar), **Renkli** (her değere ayrı renk) ya da **Yüke göre** (yoğunluk arttıkça yeşil, turuncu, kırmızı) seçebilirsiniz.
+
+## Kurulum
+
+1. [SystemPulse.dmg dosyasını indirin](https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg) (ya da [Releases](../../releases) sayfasından sürüm seçin).
+2. Açın ve **SystemPulse**'ı **Applications** klasörüne sürükleyin.
+3. İlk açılışta uygulamaya sağ tıklayıp **Aç**'ı seçin. SystemPulse henüz Apple tarafından onaylanmadığı için macOS bir kez onay ister.
+
+macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
+
+## Nasıl kullanılır
+
+- **Ana pencereyi açmak:** SystemPulse'ı başlatın ya da menü çubuğundaki öğeye tıklayıp **Pencereyi Aç**'ı seçin.
+- **Hızlı bakış:** Menü çubuğundaki öğeye tıklayın; işlemci, bellek, disk, ağ ve en yoğun uygulamalar küçük bir panelde görünür.
+- **Ayarları açmak:** Penceredeki dişli simgesine ya da menü çubuğundaki öğeye, sonra **Özelleştir**'e tıklayın.
+- **Menü çubuğunu özelleştirmek:** Ayarlar'da her değeri açıp kapatın. Seçiminiz hatırlanır.
+- **Uyarı almak:** Ayarlar'da **Bildirim gönder**'i açın; işlemci yükü, sıcaklık ve boş disk alanı için sınırı kendiniz belirleyin. Bellek dolunca da uyarır.
+- **Mac ile birlikte başlatmak:** Ayarlar'da **Oturum açılınca SystemPulse'ı başlat**'ı açın.
+- **Ağır bir uygulamayı kapatmak:** "En çok kullananlar"da üzerine sağ tıklayıp **Kapat** ya da **Zorla Kapat**'ı seçin.
+- **Uygulamaları sıralamak:** "En çok kullananlar" kartındaki **CPU / Bellek** düğmesini kullanın.
+- **Çıkmak:** Menü çubuğundaki öğeye tıklayıp **Çık**'ı seçin. Yalnızca pencereyi kapatırsanız SystemPulse menü çubuğunda çalışmaya devam eder.
+
+SystemPulse sistem dilinizi izler: Türkçe, İngilizce, Almanca, İspanyolca veya Fransızca. Dili Ayarlar'dan kendiniz de seçebilirsiniz.
+
+## Kaynaktan derleme
+
+Xcode Command Line Tools gerekir (`xcode-select --install`).
+
+```sh
+git clone https://github.com/mcozcan/SystemPulse.git
+cd SystemPulse
+./build.sh          # build/SystemPulse.app
+./build.sh --dmg    # ayrıca build/SystemPulse-<sürüm>.dmg
+```
+
+## Gizlilik
+
+SystemPulse bütün verileri macOS'tan yerel olarak okur. Ağ bağlantısı kurmaz, hiçbir veri toplamaz.
+
+---
+
+<p align="center"><a href="https://mcozcan.com">mcozcan.com</a> tarafından yapılmıştır</p>
