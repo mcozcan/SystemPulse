@@ -51,6 +51,7 @@
 | **GPU** | Live utilization |
 | **Disk** | Used and free space |
 | **Network** | Download and upload speed, totals since boot |
+| **Open apps** | Every running app with its icon and memory use, closed with one click |
 | **Top processes** | The eight heaviest apps, by CPU or by memory |
 | **Temperatures** | Processor, GPU, SSD and battery, in degrees (Apple Silicon) |
 | **Battery** | Charge, time remaining, power draw, temperature, cycle count |
@@ -111,7 +112,7 @@ Requires macOS 15 or later. Works on Apple Silicon and Intel Macs.
 - **Customize the menu bar:** in Settings, switch each value on or off. Your choice is remembered.
 - **Get alerts:** in Settings, turn on **Send notifications** and set your own limits for processor load, temperature and free disk space. A full-memory warning is included.
 - **Start with your Mac:** in Settings, turn on **Open SystemPulse at login**.
-- **Close a heavy app:** right-click it in Top processes and choose **Quit** or **Force Quit**.
+- **Close an app:** click **×** next to it in **Open apps** or **Top processes**, then choose **Quit** or **Force Quit**.
 - **Sort processes:** use the **CPU / Memory** switch on the Top processes card.
 - **Quit:** click the menu bar item and choose **Quit**. Closing the window alone keeps SystemPulse running in the menu bar.
 
@@ -152,6 +153,7 @@ The build picks up every `.lproj` folder automatically.
 | --- | --- |
 | `Sources/App.swift` | Readers, model and the main views (SwiftUI and Swift Charts) |
 | `Sources/Cards.swift` | Battery, disk and connection cards, settings window |
+| `Sources/RunningApps.swift` | Open apps list |
 | `Sources/Sensors.swift` | Fans, disk throughput, battery and connection readers |
 | `Sources/Alerts.swift` | Threshold notifications |
 | `icon.swift` | Draws the app icon and the logo |

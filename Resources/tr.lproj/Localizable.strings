@@ -108,3 +108,4 @@
 "Quit asks the app to close. Force Quit closes it at once, and unsaved changes will be lost." = "Çık, uygulamadan kapanmasını ister. Zorla Kapat hemen kapatır ve kaydedilmemiş değişiklikler kaybolur.";
 "Language" = "Dil";
 "System default" = "Sistem dili";
+"Open apps" = "Açık uygulamalar";

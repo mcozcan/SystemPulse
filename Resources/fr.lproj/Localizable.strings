@@ -108,3 +108,4 @@
 "Quit asks the app to close. Force Quit closes it at once, and unsaved changes will be lost." = "Quitter demande à l’app de se fermer. Forcer à quitter la ferme immédiatement et les modifications non enregistrées sont perdues.";
 "Language" = "Langue";
 "System default" = "Langue du système";
+"Open apps" = "Apps ouvertes";

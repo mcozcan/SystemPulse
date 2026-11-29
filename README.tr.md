@@ -47,6 +47,7 @@
 | **GPU** | Anlık kullanım |
 | **Disk** | Dolu ve boş alan |
 | **Ağ** | İndirme ve yükleme hızı, açılıştan beri toplam |
+| **Açık uygulamalar** | Çalışan her uygulama, simgesi ve kullandığı bellekle; tek tıkla kapatılır |
 | **En çok kullananlar** | İşlemciyi veya belleği en çok kullanan sekiz uygulama |
 | **Sıcaklıklar** | İşlemci, GPU, SSD ve pil, derece olarak (Apple Silicon) |
 | **Pil** | Şarj, kalan süre, güç tüketimi, sıcaklık, döngü sayısı |
@@ -107,7 +108,7 @@ macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
 - **Menü çubuğunu özelleştirmek:** Ayarlar'da her değeri açıp kapatın. Seçiminiz hatırlanır.
 - **Uyarı almak:** Ayarlar'da **Bildirim gönder**'i açın; işlemci yükü, sıcaklık ve boş disk alanı için sınırı kendiniz belirleyin. Bellek dolunca da uyarır.
 - **Mac ile birlikte başlatmak:** Ayarlar'da **Oturum açılınca SystemPulse'ı başlat**'ı açın.
-- **Ağır bir uygulamayı kapatmak:** "En çok kullananlar"da üzerine sağ tıklayıp **Kapat** ya da **Zorla Kapat**'ı seçin.
+- **Uygulama kapatmak:** "Açık uygulamalar" ya da "En çok kullananlar"da yanındaki **×** düğmesine tıklayıp **Çık** ya da **Zorla Kapat**'ı seçin.
 - **Uygulamaları sıralamak:** "En çok kullananlar" kartındaki **CPU / Bellek** düğmesini kullanın.
 - **Çıkmak:** Menü çubuğundaki öğeye tıklayıp **Çık**'ı seçin. Yalnızca pencereyi kapatırsanız SystemPulse menü çubuğunda çalışmaya devam eder.
 

@@ -673,6 +673,7 @@ final class Monitor: ObservableObject {
     @Published var writeHistory = [Double]()
     @Published var batteryDetail: BatteryDetail?
     @Published var conn = ConnInfo()
+    @Published var runningApps: [RunningApp] = []
     @Published var topCPU: [ProcInfo] = []
     @Published var topMem: [ProcInfo] = []
     @Published var sortByMemory = false
@@ -760,6 +761,7 @@ final class Monitor: ObservableObject {
 
         if tickCount % 2 == 0 {
             refreshProcesses()
+            runningApps = readRunningApps()
             temps = tempReader.read()
             if hasFans { fans = smc?.fanSpeeds() ?? [] }
         }
@@ -886,6 +888,8 @@ final class Monitor: ObservableObject {
             failed.runModal()
         }
         refreshProcesses()
+        // Apps take a moment to exit; update the list again once they have.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.runningApps = readRunningApps() }
     }
 
     private func refreshProcesses() {
@@ -1485,6 +1489,8 @@ struct ContentView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
 
+                RunningAppsCard().fixedSize(horizontal: false, vertical: true)
+
                 HStack(alignment: .top, spacing: 14) {
                     CPUCard()
                     MemoryCard()
@@ -1505,12 +1511,19 @@ struct ContentView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 HardwareCard()
-
-                CreditLink().padding(.top, 6)
             }
             .padding(.horizontal, 22)
-            .padding(.bottom, 22)
+            .padding(.bottom, 14)
             .padding(.top, 6)
+        }
+        // Pinned under the scrolling content so the credit is always visible.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                Divider().overlay(Color.white.opacity(0.08))
+                CreditLink().padding(.vertical, 8)
+            }
+            .frame(maxWidth: .infinity)
+            .background(Palette.bgBottom)
         }
         .background {
             ZStack {

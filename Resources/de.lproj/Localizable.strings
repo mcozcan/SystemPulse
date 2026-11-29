@@ -108,3 +108,4 @@
 "Quit asks the app to close. Force Quit closes it at once, and unsaved changes will be lost." = "„Beenden“ fordert die App auf, sich zu schließen. „Sofort beenden“ schließt sie sofort, nicht gesicherte Änderungen gehen verloren.";
 "Language" = "Sprache";
 "System default" = "Systemsprache";
+"Open apps" = "Geöffnete Apps";

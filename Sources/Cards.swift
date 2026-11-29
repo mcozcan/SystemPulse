@@ -197,6 +197,7 @@ struct ConnectionCard: View {
 /// "Made by mcozcan.com" — opens the site.
 struct CreditLink: View {
     var size: CGFloat = 11.5
+    @ObservedObject private var settings = MenuBarSettings.shared
     var body: some View {
         Link(destination: creditURL) {
             HStack(spacing: 5) {
@@ -208,6 +209,7 @@ struct CreditLink: View {
         }
         .buttonStyle(.plain)
         .help(creditURL.absoluteString)
+        .id(settings.language)   // redraw the text when the language changes
     }
 }
 
