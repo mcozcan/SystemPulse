@@ -88,7 +88,14 @@ Değerler sabit genişlikte durur, menü çubuğu kaymaz. **Tek renk** (menü ç
 
 1. [SystemPulse.dmg dosyasını indirin](https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg) (ya da [Releases](../../releases) sayfasından sürüm seçin).
 2. Açın ve **SystemPulse**'ı **Applications** klasörüne sürükleyin.
-3. İlk açılışta uygulamaya sağ tıklayıp **Aç**'ı seçin. SystemPulse henüz Apple tarafından onaylanmadığı için macOS bir kez onay ister.
+3. SystemPulse'ı Applications klasöründen açın. İlk açılışta macOS uygulamayı doğrulayamadığını söyler, çünkü SystemPulse henüz Apple tarafından onaylanmadı. **Bitti**'ye tıklayın.
+4. **Sistem Ayarları → Gizlilik ve Güvenlik**'i açın, aşağı kaydırın ve SystemPulse'ın yanındaki **Yine de Aç**'a tıklayın. Bunu yalnızca bir kez yaparsınız.
+
+Terminal'i mi tercih edersiniz? Şu tek satır 3. ve 4. adımın yerini tutar:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/SystemPulse.app
+```
 
 macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
 

@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <i>Mac için ücretsiz sistem monitörü: işlemci, bellek, sıcaklık, ağ hızı ve pil menü çubuğunuzda. <a href="README.tr.md">Türkçe sayfa →</a></i>
+</p>
+
+<p align="center">
   <a href="https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg"><img src="https://img.shields.io/badge/Download-SystemPulse.dmg-4F7BFF?style=for-the-badge&logo=apple&logoColor=white" alt="Download SystemPulse for macOS"></a>
 </p>
 
@@ -23,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="README.tr.md">Türkçe</a> · <a href="#install">Install</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#build-from-source">Build from source</a>
+  <a href="README.tr.md">🇹🇷 Türkçe</a> · <a href="#install">Install</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#build-from-source">Build from source</a>
 </p>
 
 <p align="center">
@@ -88,7 +92,14 @@ Values keep a fixed width, so the menu bar never jumps around. Choose **Mono** (
 
 1. [Download SystemPulse.dmg](https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg) (or pick a version on the [Releases](../../releases) page).
 2. Open it and drag **SystemPulse** into **Applications**.
-3. The first time, right-click the app and choose **Open**. SystemPulse is not notarized by Apple yet, so macOS asks once for confirmation.
+3. Open SystemPulse from Applications. The first time, macOS says it cannot verify the app, because SystemPulse is not notarized by Apple yet. Click **Done**.
+4. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to SystemPulse. You only do this once.
+
+Prefer Terminal? This one line does the same as steps 3 and 4:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/SystemPulse.app
+```
 
 Requires macOS 15 or later. Works on Apple Silicon and Intel Macs.
 
