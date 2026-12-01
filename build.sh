@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 NAME="SystemPulse"
 BUNDLE_ID="com.mcozcan.systempulse"
-VERSION="1.2.0"
-BUILD_NUMBER="3"
+VERSION="1.3.0"
+BUILD_NUMBER="4"
 MIN_MACOS="15.0"
 
 OUT="build"
@@ -66,6 +66,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>SystemPulse lists and removes the apps that open at login.</string>
     <key>NSHumanReadableCopyright</key><string>© $(date +%Y) mcozcan.com</string>
 </dict>
 </plist>

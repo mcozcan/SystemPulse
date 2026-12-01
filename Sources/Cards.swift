@@ -306,7 +306,7 @@ struct SettingsView: View {
 
                 SettingsSection(L("Updates")) {
                     toggle("arrow.triangle.2.circlepath", L("Install updates automatically"), $s.autoUpdate)
-                    hint(L("SystemPulse checks at every launch and installs new versions by itself."))
+                    hint(L("SystemPulse checks at launch and every 6 hours. When this is off, an Update button appears instead."))
                     Divider().overlay(Color.white.opacity(0.08))
                     HStack(spacing: 10) {
                         Button(L("Check for updates")) { updater.check() }
@@ -315,8 +315,8 @@ struct SettingsView: View {
                         if updater.busy { ProgressView().controlSize(.small) }
                         Spacer(minLength: 0)
                         if case .available = updater.phase {
-                            Link(L("Download update"), destination: updater.releasePage)
-                                .font(.system(size: 12, weight: .medium))
+                            Button(L("Update now")) { updater.installNow() }
+                                .controlSize(.small)
                         }
                     }
                     if let text = updateStatus { hint(text) }

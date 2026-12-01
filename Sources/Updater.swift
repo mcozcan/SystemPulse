@@ -31,27 +31,83 @@ final class Updater: ObservableObject {
         }
     }
 
-    func check() {
+    /// The newer release found by the last check, if any.
+    private var pending: Release?
+    private var timer: Timer?
+
+    /// Version waiting to be installed: drives the update button in the window and the menu bar mark.
+    var availableVersion: String? {
+        switch phase {
+        case .available(let v), .downloading(let v), .installing(let v): return v
+        case .installFailed: return pending?.version
+        default: return nil
+        }
+    }
+
+    /// Checks now and then every 6 hours, quietly (no "up to date" or error text when nothing is found).
+    func start() {
+        check(userInitiated: false)
+        let t = Timer(timeInterval: 6 * 3600, repeats: true) { _ in
+            Task { @MainActor in Updater.shared.check(userInitiated: false) }
+        }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
+    }
+
+    /// `userInitiated`: the Settings button. Background checks install by themselves only when
+    /// automatic updates are on; otherwise they just show the update button.
+    func check(userInitiated: Bool = true) {
         guard !busy, !appVersion.isEmpty else { return }
-        phase = .checking
+        if !userInitiated, availableVersion != nil { return }   // already showing an update
+        let previous = phase
+        if userInitiated { phase = .checking }
         Task {
             let release: Release
             do {
                 release = try await fetchLatest()
             } catch {
-                phase = .checkFailed
+                phase = userInitiated ? .checkFailed : previous
                 return
             }
             guard isNewer(release.version, than: appVersion) else {
-                phase = .upToDate
+                pending = nil
+                phase = userInitiated ? .upToDate : previous
                 return
             }
-            do {
-                try await install(release)
-            } catch {
-                phase = .installFailed
+            pending = release
+            if userInitiated || MenuBarSettings.shared.autoUpdate {
+                await installPending()
+            } else {
+                phase = .available(release.version)
             }
         }
+    }
+
+    /// The update button: installs the waiting version, or opens the download page when this copy
+    /// can't replace itself.
+    func installNow() {
+        guard !busy else { return }
+        guard pending != nil else { NSWorkspace.shared.open(releasePage); return }
+        if case .available = phase, !canReplaceSelf { NSWorkspace.shared.open(releasePage); return }
+        Task { await installPending() }
+    }
+
+    private func installPending() async {
+        guard let release = pending else { return }
+        do {
+            try await install(release)
+        } catch {
+            phase = .installFailed
+        }
+    }
+
+    /// Running from the DMG, from a translocated copy, or from a folder we can't write to.
+    private var canReplaceSelf: Bool {
+        let target = Bundle.main.bundleURL
+        return target.pathExtension == "app"
+            && !target.path.contains("/AppTranslocation/")
+            && !target.path.hasPrefix("/Volumes/")
+            && FileManager.default.isWritableFile(atPath: target.deletingLastPathComponent().path)
     }
 
     // MARK: - GitHub
@@ -99,13 +155,8 @@ final class Updater: ObservableObject {
             throw UpdateError.noDMG
         }
         let target = Bundle.main.bundleURL
-        let folder = target.deletingLastPathComponent().path
-        // Running from the DMG, from a translocated copy, or from a folder we can't write to:
-        // point the user to the download instead of failing silently.
-        guard target.pathExtension == "app",
-              !target.path.contains("/AppTranslocation/"),
-              !target.path.hasPrefix("/Volumes/"),
-              FileManager.default.isWritableFile(atPath: folder) else {
+        // Can't replace this copy: show the update button, which opens the download page.
+        guard canReplaceSelf else {
             phase = .available(release.version)
             return
         }

@@ -52,6 +52,8 @@
 | **Disk** | Used and free space |
 | **Network** | Download and upload speed, totals since boot |
 | **Open apps** | Every running app with its icon and memory use, closed with one click |
+| **Disk cleanup** | App caches, logs, old installers, Xcode data and files over 500 MB; review, then move to the Trash |
+| **Startup items** | Apps that open at login and background helpers, each with an off switch |
 | **Top processes** | The eight heaviest apps, by CPU or by memory |
 | **Temperatures** | Processor, GPU, SSD and battery, in degrees (Apple Silicon) |
 | **Battery** | Charge, time remaining, power draw, temperature, cycle count |
@@ -91,6 +93,16 @@ Values keep a fixed width, so the menu bar never jumps around. Choose **Mono** (
 
 ## Install
 
+### With Homebrew
+
+```sh
+brew install --cask mcozcan/tap/systempulse
+```
+
+The first launch still needs the **Open Anyway** step below (step 4), because SystemPulse is not notarized by Apple yet. After that it updates itself.
+
+### By hand
+
 1. [Download SystemPulse.dmg](https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg) (or pick a version on the [Releases](../../releases) page).
 2. Open it and drag **SystemPulse** into **Applications**.
 3. Open SystemPulse from Applications. The first time, macOS says it cannot verify the app, because SystemPulse is not notarized by Apple yet. Click **Done**.
@@ -112,7 +124,9 @@ Requires macOS 15 or later. Works on Apple Silicon and Intel Macs.
 - **Customize the menu bar:** in Settings, switch each value on or off. Your choice is remembered.
 - **Get alerts:** in Settings, turn on **Send notifications** and set your own limits for processor load, temperature and free disk space. A full-memory warning is included.
 - **Start with your Mac:** in Settings, turn on **Open SystemPulse at login**.
-- **Stay up to date:** SystemPulse checks for a new version every time it opens and installs it by itself, then reopens. You can also click **Check for updates** in Settings, or turn off **Install updates automatically**.
+- **Stay up to date:** SystemPulse checks for a new version at launch and every 6 hours, installs it by itself and reopens. Turn off **Install updates automatically** in Settings and an **Update** button appears at the top right of the window (and a ↓ mark in the menu bar) instead.
+- **Free up space:** click **Scan** on the **Disk cleanup** card, tick what to remove and click **Clean Up**. You choose between Move to Trash and Delete Permanently.
+- **Control what starts with your Mac:** click **Manage…** on the **Startup items** card. Switch background helpers off, or remove apps from login.
 - **Close an app:** click **×** next to it in **Open apps** or **Top processes**, then choose **Quit** or **Force Quit**.
 - **Sort processes:** use the **CPU / Memory** switch on the Top processes card.
 - **Quit:** click the menu bar item and choose **Quit**. Closing the window alone keeps SystemPulse running in the menu bar.
@@ -155,6 +169,8 @@ The build picks up every `.lproj` folder automatically.
 | `Sources/App.swift` | Readers, model and the main views (SwiftUI and Swift Charts) |
 | `Sources/Cards.swift` | Battery, disk and connection cards, settings window |
 | `Sources/RunningApps.swift` | Open apps list |
+| `Sources/Cleanup.swift` | Disk cleanup |
+| `Sources/Startup.swift` | Startup items |
 | `Sources/Sensors.swift` | Fans, disk throughput, battery and connection readers |
 | `Sources/Alerts.swift` | Threshold notifications |
 | `Sources/Updater.swift` | Update check and self-install from GitHub releases |
@@ -166,7 +182,7 @@ The build picks up every `.lproj` folder automatically.
 
 ## Privacy
 
-SystemPulse reads everything locally from macOS and collects nothing. Its only network request asks GitHub for the latest release, to check for updates. You can turn this off in Settings.
+SystemPulse reads everything locally from macOS and collects nothing. Its only network request asks GitHub for the latest release, at launch and every 6 hours, to check for updates. Disk cleanup and startup items work entirely on your Mac.
 
 ---
 

@@ -817,6 +817,9 @@ final class Monitor: ObservableObject {
             items.append(MenuBarItem(id: "fan", icon: "fan", text: "\(Int(rpm)) rpm", widest: ["8888 rpm"], color: C.down))
         }
         if items.isEmpty { items.append(MenuBarItem(id: "app", icon: "waveform.path.ecg", text: "")) }
+        if Updater.shared.availableVersion != nil {
+            items.append(MenuBarItem(id: "update", icon: "arrow.down.circle.fill", text: "", color: Palette.mem[0], level: 0.0))
+        }
         return items
     }
 
@@ -1110,6 +1113,45 @@ struct PercentChart: View {
     }
 }
 
+/// Shown at the top right of the window while a newer version is waiting.
+struct UpdateButton: View {
+    @ObservedObject private var updater = Updater.shared
+    var body: some View {
+        if let version = updater.availableVersion {
+            Button { updater.installNow() } label: {
+                HStack(spacing: 6) {
+                    if updater.busy {
+                        ProgressView().controlSize(.mini)
+                        Text(L("Updating…"))
+                    } else {
+                        Image(systemName: "arrow.down.circle.fill")
+                        Text(L("Update to %@", version))
+                    }
+                }
+                .font(.system(size: 11.5, weight: .semibold))
+                .foregroundStyle(Color.black.opacity(0.85))
+                .padding(.horizontal, 11)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(LinearGradient(colors: Palette.mem, startPoint: .leading, endPoint: .trailing)))
+            }
+            .buttonStyle(.plain)
+            .disabled(updater.busy)
+            .help(L("Version %@ is available.", version))
+        }
+    }
+}
+
+/// Same update offer at the top of the menu bar panel.
+struct MenuPanelUpdateRow: View {
+    @ObservedObject private var updater = Updater.shared
+    var body: some View {
+        if updater.availableVersion != nil {
+            UpdateButton().frame(maxWidth: .infinity)
+            Divider().overlay(Color.white.opacity(0.08))
+        }
+    }
+}
+
 struct Pill: View {
     let icon: String
     let text: String
@@ -1167,6 +1209,7 @@ struct HeaderView: View {
                      text: "\(b.percent)%",
                      tint: b.percent <= 20 && !b.onAC ? Palette.danger : .white.opacity(0.75))
             }
+            UpdateButton()
             Button {
                 openWindow(id: "settings")
             } label: {
@@ -1515,6 +1558,12 @@ struct ContentView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
 
+                HStack(alignment: .top, spacing: 14) {
+                    CleanupCard()
+                    StartupCard()
+                }
+                .fixedSize(horizontal: false, vertical: true)
+
                 HardwareCard()
             }
             .padding(.horizontal, 22)
@@ -1622,6 +1671,10 @@ struct MenuBarLabel: View {
                 NSApp.activate(ignoringOtherApps: true)
             }
             if ProcessInfo.processInfo.environment["SNAPSHOT"] != nil { openWindow(id: "settings") }   // debug capture
+            if ProcessInfo.processInfo.environment["SNAPSHOT_TOOLS"] != nil {
+                Cleaner.shared.scan(); openWindow(id: "cleanup")
+                StartupManager.shared.refresh(); openWindow(id: "startup")
+            }
         }
     }
 }
@@ -1632,6 +1685,7 @@ struct MenuPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            MenuPanelUpdateRow()
             MiniRow(label: L("Processor"), value: m.cpu, text: fmtPct(m.cpu), colors: Palette.cpu)
             MiniRow(label: L("Memory"), value: m.mem.fraction,
                     text: "\(fmtBytes(m.mem.used)) / \(fmtBytes(m.mem.total))", colors: Palette.mem)
@@ -1699,9 +1753,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
             if MenuBarSettings.shared.alertsEnabled { Alerts.shared.requestPermission() }
-            if MenuBarSettings.shared.autoUpdate, !demoMode,
-               ProcessInfo.processInfo.environment["SNAPSHOT"] == nil {
-                Updater.shared.check()
+            if !demoMode, ProcessInfo.processInfo.environment["SNAPSHOT"] == nil || ProcessInfo.processInfo.environment["SNAPSHOT_UPDATE"] != nil {
+                Updater.shared.start()
             }
         }
         guard let path = ProcessInfo.processInfo.environment["SNAPSHOT"] else { return }
@@ -1728,6 +1781,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                    let r = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
                     v.cacheDisplay(in: v.bounds, to: r)
                     try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path + ".settings.png"))
+                }
+                for (title, suffix) in [(L("Disk cleanup"), ".cleanup.png"), (L("Startup items"), ".startup.png")] {
+                    if let v = NSApp.windows.first(where: { $0.title == title })?.contentView,
+                       let r = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+                        v.cacheDisplay(in: v.bounds, to: r)
+                        try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path + suffix))
+                    }
                 }
                 let row = ImageRenderer(content: VStack(spacing: 14) {
                     HStack(alignment: .top, spacing: 14) { BatteryCard(); DiskIOCard(); ConnectionCard() }
@@ -1779,6 +1839,20 @@ struct SystemPulseApp: App {
                 .preferredColorScheme(.dark)
         }
         .windowResizability(.contentSize)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+
+        Window(L("Disk cleanup"), id: "cleanup") {
+            CleanupView().preferredColorScheme(.dark)
+        }
+        .defaultSize(width: 620, height: 640)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+
+        Window(L("Startup items"), id: "startup") {
+            StartupView().preferredColorScheme(.dark)
+        }
+        .defaultSize(width: 620, height: 640)
         .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)
 

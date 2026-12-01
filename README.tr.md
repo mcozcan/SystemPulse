@@ -48,6 +48,8 @@
 | **Disk** | Dolu ve boş alan |
 | **Ağ** | İndirme ve yükleme hızı, açılıştan beri toplam |
 | **Açık uygulamalar** | Çalışan her uygulama, simgesi ve kullandığı bellekle; tek tıkla kapatılır |
+| **Disk temizliği** | Uygulama önbellekleri, günlükler, eski kurulum dosyaları, Xcode verileri ve 500 MB üstü dosyalar; inceleyip Çöp Kutusu'na atarsınız |
+| **Açılışta başlayanlar** | Oturum açınca açılan uygulamalar ve arka plan yardımcıları; her birinin kapatma anahtarı var |
 | **En çok kullananlar** | İşlemciyi veya belleği en çok kullanan sekiz uygulama |
 | **Sıcaklıklar** | İşlemci, GPU, SSD ve pil, derece olarak (Apple Silicon) |
 | **Pil** | Şarj, kalan süre, güç tüketimi, sıcaklık, döngü sayısı |
@@ -87,6 +89,16 @@ Değerler sabit genişlikte durur, menü çubuğu kaymaz. **Tek renk** (menü ç
 
 ## Kurulum
 
+### Homebrew ile
+
+```sh
+brew install --cask mcozcan/tap/systempulse
+```
+
+İlk açılışta aşağıdaki **Yine de Aç** adımı (4. adım) yine gerekir, çünkü SystemPulse henüz Apple tarafından onaylanmadı. Sonrasında kendi kendini günceller.
+
+### Elle
+
 1. [SystemPulse.dmg dosyasını indirin](https://github.com/mcozcan/SystemPulse/releases/latest/download/SystemPulse.dmg) (ya da [Releases](../../releases) sayfasından sürüm seçin).
 2. Açın ve **SystemPulse**'ı **Applications** klasörüne sürükleyin.
 3. SystemPulse'ı Applications klasöründen açın. İlk açılışta macOS uygulamayı doğrulayamadığını söyler, çünkü SystemPulse henüz Apple tarafından onaylanmadı. **Bitti**'ye tıklayın.
@@ -108,7 +120,9 @@ macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
 - **Menü çubuğunu özelleştirmek:** Ayarlar'da her değeri açıp kapatın. Seçiminiz hatırlanır.
 - **Uyarı almak:** Ayarlar'da **Bildirim gönder**'i açın; işlemci yükü, sıcaklık ve boş disk alanı için sınırı kendiniz belirleyin. Bellek dolunca da uyarır.
 - **Mac ile birlikte başlatmak:** Ayarlar'da **Oturum açılınca SystemPulse'ı başlat**'ı açın.
-- **Güncel kalmak:** SystemPulse her açılışta yeni sürüm olup olmadığına bakar, varsa kendisi yükleyip yeniden açılır. Ayarlar'daki **Güncellemeleri denetle** düğmesini de kullanabilir ya da **Güncellemeleri otomatik yükle**'yi kapatabilirsiniz.
+- **Güncel kalmak:** SystemPulse açılışta ve 6 saatte bir yeni sürüme bakar, varsa kendisi yükleyip yeniden açılır. Ayarlar'da **Güncellemeleri otomatik yükle**'yi kapatırsanız bunun yerine pencerenin sağ üstünde **Güncelle** düğmesi (menü çubuğunda da ↓ işareti) çıkar.
+- **Yer açmak:** **Disk temizliği** kartında **Tara**'ya tıklayın, kaldırılacakları işaretleyip **Temizle**'ye basın. Çöp Kutusu'na taşımak ya da kalıcı silmek arasında siz seçersiniz.
+- **Mac ile başlayanları yönetmek:** **Açılışta başlayanlar** kartında **Yönet…**'e tıklayın. Arka plan yardımcılarını kapatın ya da uygulamaları oturum açılışından çıkarın.
 - **Uygulama kapatmak:** "Açık uygulamalar" ya da "En çok kullananlar"da yanındaki **×** düğmesine tıklayıp **Çık** ya da **Zorla Kapat**'ı seçin.
 - **Uygulamaları sıralamak:** "En çok kullananlar" kartındaki **CPU / Bellek** düğmesini kullanın.
 - **Çıkmak:** Menü çubuğundaki öğeye tıklayıp **Çık**'ı seçin. Yalnızca pencereyi kapatırsanız SystemPulse menü çubuğunda çalışmaya devam eder.
@@ -128,7 +142,7 @@ cd SystemPulse
 
 ## Gizlilik
 
-SystemPulse bütün verileri macOS'tan yerel olarak okur. Hiçbir veri toplamaz. Tek ağ isteği, güncelleme kontrolü için GitHub'dan son sürümü sormaktır; bunu Ayarlar'dan kapatabilirsiniz.
+SystemPulse bütün verileri macOS'tan yerel olarak okur. Hiçbir veri toplamaz. Tek ağ isteği, güncelleme kontrolü için açılışta ve 6 saatte bir GitHub'dan son sürümü sormaktır. Disk temizliği ve açılışta başlayanlar tamamen Mac'inizde çalışır.
 
 ---
 
