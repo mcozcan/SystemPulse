@@ -161,6 +161,7 @@ The build picks up every `.lproj` folder automatically.
 | `icon.swift` | Draws the app icon and the logo |
 | `Resources/*.lproj` | Translations |
 | `build.sh` | Builds the app and the DMG |
+| `.github/workflows/release-dmg.yml` | Builds the DMG and attaches it to each new release |
 | `assets/` | Icon, logo and screenshots |
 
 ## Privacy
