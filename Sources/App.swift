@@ -545,6 +545,7 @@ final class MenuBarSettings: ObservableObject {
         "mb.net": false, "mb.battery": false, "mb.thermal": false, "mb.fan": false, "mb.color": 0,
         "alert.on": false, "alert.cpu": true, "alert.cpuLimit": 90.0, "alert.temp": true, "alert.tempLimit": 90.0,
         "alert.mem": true, "alert.disk": true, "alert.diskLimit": 10.0,
+        "update.auto": true,
     ]
 
     @Published var cpu: Bool { didSet { save("mb.cpu", cpu) } }
@@ -586,6 +587,9 @@ final class MenuBarSettings: ObservableObject {
         }
     }
 
+    /// Check GitHub at every launch and install a newer release by itself.
+    @Published var autoUpdate: Bool { didSet { UserDefaults.standard.set(autoUpdate, forKey: "update.auto") } }
+
     // Open at login (the system keeps this state, not UserDefaults)
     @Published var launchAtLogin: Bool { didSet { applyLaunchAtLogin() } }
     @Published var loginError = ""
@@ -617,6 +621,7 @@ final class MenuBarSettings: ObservableObject {
         alertTemp = d.bool(forKey: "alert.temp"); tempLimit = d.double(forKey: "alert.tempLimit")
         alertMem = d.bool(forKey: "alert.mem")
         alertDisk = d.bool(forKey: "alert.disk"); diskLimit = d.double(forKey: "alert.diskLimit")
+        autoUpdate = d.bool(forKey: "update.auto")
         launchAtLogin = SMAppService.mainApp.status == .enabled
         language = d.string(forKey: "app.language") ?? ""
     }
@@ -1694,6 +1699,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
             if MenuBarSettings.shared.alertsEnabled { Alerts.shared.requestPermission() }
+            if MenuBarSettings.shared.autoUpdate, !demoMode,
+               ProcessInfo.processInfo.environment["SNAPSHOT"] == nil {
+                Updater.shared.check()
+            }
         }
         guard let path = ProcessInfo.processInfo.environment["SNAPSHOT"] else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 14) {

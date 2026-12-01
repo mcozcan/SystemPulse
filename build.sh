@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 NAME="SystemPulse"
 BUNDLE_ID="com.mcozcan.systempulse"
-VERSION="1.1.0"
-BUILD_NUMBER="2"
+VERSION="1.2.0"
+BUILD_NUMBER="3"
 MIN_MACOS="15.0"
 
 OUT="build"

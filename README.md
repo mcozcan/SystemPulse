@@ -39,7 +39,7 @@
 - **Everything in one place.** Processor load per core, memory pressure, GPU, temperatures, network and disk speed, battery health, top processes.
 - **Your menu bar, your choice.** Show only the numbers you care about, in mono or in color. Values never jump around.
 - **Alerts when it matters.** Get a notification when the processor, temperature, memory or disk crosses your limit.
-- **Light and private.** A small native app. It reads everything locally and never connects to the internet.
+- **Light and private.** A small native app. It reads everything locally. The only connection it makes is the update check on GitHub.
 - **Free.** No account, no subscription, no ads.
 
 ## What it shows
@@ -112,6 +112,7 @@ Requires macOS 15 or later. Works on Apple Silicon and Intel Macs.
 - **Customize the menu bar:** in Settings, switch each value on or off. Your choice is remembered.
 - **Get alerts:** in Settings, turn on **Send notifications** and set your own limits for processor load, temperature and free disk space. A full-memory warning is included.
 - **Start with your Mac:** in Settings, turn on **Open SystemPulse at login**.
+- **Stay up to date:** SystemPulse checks for a new version every time it opens and installs it by itself, then reopens. You can also click **Check for updates** in Settings, or turn off **Install updates automatically**.
 - **Close an app:** click **×** next to it in **Open apps** or **Top processes**, then choose **Quit** or **Force Quit**.
 - **Sort processes:** use the **CPU / Memory** switch on the Top processes card.
 - **Quit:** click the menu bar item and choose **Quit**. Closing the window alone keeps SystemPulse running in the menu bar.
@@ -156,6 +157,7 @@ The build picks up every `.lproj` folder automatically.
 | `Sources/RunningApps.swift` | Open apps list |
 | `Sources/Sensors.swift` | Fans, disk throughput, battery and connection readers |
 | `Sources/Alerts.swift` | Threshold notifications |
+| `Sources/Updater.swift` | Update check and self-install from GitHub releases |
 | `icon.swift` | Draws the app icon and the logo |
 | `Resources/*.lproj` | Translations |
 | `build.sh` | Builds the app and the DMG |
@@ -163,7 +165,7 @@ The build picks up every `.lproj` folder automatically.
 
 ## Privacy
 
-SystemPulse reads everything locally from macOS. It makes no network connections and collects nothing.
+SystemPulse reads everything locally from macOS and collects nothing. Its only network request asks GitHub for the latest release, to check for updates. You can turn this off in Settings.
 
 ---
 

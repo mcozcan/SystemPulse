@@ -236,6 +236,7 @@ struct SettingsSection<Content: View>: View {
 
 struct SettingsView: View {
     @ObservedObject var s: MenuBarSettings = .shared
+    @ObservedObject private var updater = Updater.shared
     @EnvironmentObject var m: Monitor
 
     var body: some View {
@@ -303,6 +304,24 @@ struct SettingsView: View {
                     }
                 }
 
+                SettingsSection(L("Updates")) {
+                    toggle("arrow.triangle.2.circlepath", L("Install updates automatically"), $s.autoUpdate)
+                    hint(L("SystemPulse checks at every launch and installs new versions by itself."))
+                    Divider().overlay(Color.white.opacity(0.08))
+                    HStack(spacing: 10) {
+                        Button(L("Check for updates")) { updater.check() }
+                            .controlSize(.small)
+                            .disabled(updater.busy)
+                        if updater.busy { ProgressView().controlSize(.small) }
+                        Spacer(minLength: 0)
+                        if case .available = updater.phase {
+                            Link(L("Download update"), destination: updater.releasePage)
+                                .font(.system(size: 12, weight: .medium))
+                        }
+                    }
+                    if let text = updateStatus { hint(text) }
+                }
+
                 HStack {
                     Text("\(appName) \(appVersion)").font(.system(size: 11.5)).foregroundStyle(Palette.textFaint)
                     Spacer()
@@ -315,6 +334,19 @@ struct SettingsView: View {
         .frame(width: 400)
         .frame(minHeight: 420, idealHeight: 640)
         .background(LinearGradient(colors: [Palette.bgTop, Palette.bgBottom], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+    }
+
+    private var updateStatus: String? {
+        switch updater.phase {
+        case .idle: return nil
+        case .checking: return L("Checking for updates…")
+        case .upToDate: return L("SystemPulse is up to date.")
+        case .downloading(let v): return L("Downloading version %@…", v)
+        case .installing(let v): return L("Installing version %@. SystemPulse will reopen.", v)
+        case .available(let v): return L("Version %@ is available.", v)
+        case .checkFailed: return L("Could not check for updates. Check your internet connection.")
+        case .installFailed: return L("Could not install the update.")
+        }
     }
 
     private func toggle(_ icon: String, _ title: String, _ value: Binding<Bool>) -> some View {

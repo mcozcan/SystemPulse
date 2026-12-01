@@ -109,3 +109,15 @@
 "Language" = "Idioma";
 "System default" = "Idioma del sistema";
 "Open apps" = "Apps abiertas";
+"Updates" = "Actualizaciones";
+"Install updates automatically" = "Instalar actualizaciones automáticamente";
+"SystemPulse checks at every launch and installs new versions by itself." = "SystemPulse comprueba en cada inicio e instala las nuevas versiones por sí solo.";
+"Check for updates" = "Buscar actualizaciones";
+"Download update" = "Descargar actualización";
+"Checking for updates…" = "Buscando actualizaciones…";
+"SystemPulse is up to date." = "SystemPulse está actualizado.";
+"Downloading version %@…" = "Descargando la versión %@…";
+"Installing version %@. SystemPulse will reopen." = "Instalando la versión %@. SystemPulse se volverá a abrir.";
+"Version %@ is available." = "La versión %@ está disponible.";
+"Could not check for updates. Check your internet connection." = "No se pudieron buscar actualizaciones. Comprueba tu conexión a internet.";
+"Could not install the update." = "No se pudo instalar la actualización.";

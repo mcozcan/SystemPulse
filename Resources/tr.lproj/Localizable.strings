@@ -109,3 +109,15 @@
 "Language" = "Dil";
 "System default" = "Sistem dili";
 "Open apps" = "Açık uygulamalar";
+"Updates" = "Güncellemeler";
+"Install updates automatically" = "Güncellemeleri otomatik yükle";
+"SystemPulse checks at every launch and installs new versions by itself." = "SystemPulse her açılışta denetler ve yeni sürümü kendisi yükler.";
+"Check for updates" = "Güncellemeleri denetle";
+"Download update" = "Güncellemeyi indir";
+"Checking for updates…" = "Güncellemeler denetleniyor…";
+"SystemPulse is up to date." = "SystemPulse güncel.";
+"Downloading version %@…" = "%@ sürümü indiriliyor…";
+"Installing version %@. SystemPulse will reopen." = "%@ sürümü yükleniyor. SystemPulse yeniden açılacak.";
+"Version %@ is available." = "%@ sürümü yayımlandı.";
+"Could not check for updates. Check your internet connection." = "Güncellemeler denetlenemedi. İnternet bağlantınızı kontrol edin.";
+"Could not install the update." = "Güncelleme yüklenemedi.";

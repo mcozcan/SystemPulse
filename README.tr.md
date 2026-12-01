@@ -35,7 +35,7 @@
 - **Her şey tek yerde.** Çekirdek başına işlemci yükü, bellek basıncı, GPU, sıcaklıklar, ağ ve disk hızı, pil sağlığı, en çok kaynak kullanan uygulamalar.
 - **Menü çubuğu sizin seçiminiz.** Yalnızca istediğiniz değerleri gösterin; tek renk ya da renkli. Değerler yerinden oynamaz.
 - **Gerektiğinde uyarır.** İşlemci, sıcaklık, bellek ya da disk belirlediğiniz sınırı geçince bildirim gelir.
-- **Hafif ve gizli.** Küçük, yerel bir uygulama. Her şeyi bilgisayarınızdan okur, internete bağlanmaz.
+- **Hafif ve gizli.** Küçük, yerel bir uygulama. Her şeyi bilgisayarınızdan okur. Tek bağlantısı GitHub'daki güncelleme kontrolüdür.
 - **Ücretsiz.** Hesap, abonelik, reklam yok.
 
 ## Neleri gösterir
@@ -108,6 +108,7 @@ macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
 - **Menü çubuğunu özelleştirmek:** Ayarlar'da her değeri açıp kapatın. Seçiminiz hatırlanır.
 - **Uyarı almak:** Ayarlar'da **Bildirim gönder**'i açın; işlemci yükü, sıcaklık ve boş disk alanı için sınırı kendiniz belirleyin. Bellek dolunca da uyarır.
 - **Mac ile birlikte başlatmak:** Ayarlar'da **Oturum açılınca SystemPulse'ı başlat**'ı açın.
+- **Güncel kalmak:** SystemPulse her açılışta yeni sürüm olup olmadığına bakar, varsa kendisi yükleyip yeniden açılır. Ayarlar'daki **Güncellemeleri denetle** düğmesini de kullanabilir ya da **Güncellemeleri otomatik yükle**'yi kapatabilirsiniz.
 - **Uygulama kapatmak:** "Açık uygulamalar" ya da "En çok kullananlar"da yanındaki **×** düğmesine tıklayıp **Çık** ya da **Zorla Kapat**'ı seçin.
 - **Uygulamaları sıralamak:** "En çok kullananlar" kartındaki **CPU / Bellek** düğmesini kullanın.
 - **Çıkmak:** Menü çubuğundaki öğeye tıklayıp **Çık**'ı seçin. Yalnızca pencereyi kapatırsanız SystemPulse menü çubuğunda çalışmaya devam eder.
@@ -127,7 +128,7 @@ cd SystemPulse
 
 ## Gizlilik
 
-SystemPulse bütün verileri macOS'tan yerel olarak okur. Ağ bağlantısı kurmaz, hiçbir veri toplamaz.
+SystemPulse bütün verileri macOS'tan yerel olarak okur. Hiçbir veri toplamaz. Tek ağ isteği, güncelleme kontrolü için GitHub'dan son sürümü sormaktır; bunu Ayarlar'dan kapatabilirsiniz.
 
 ---
 
