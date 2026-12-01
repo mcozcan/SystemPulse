@@ -110,7 +110,35 @@ Terminal'i mi tercih edersiniz? Şu tek satır 3. ve 4. adımın yerini tutar:
 xattr -dr com.apple.quarantine /Applications/SystemPulse.app
 ```
 
+**“Apple doğrulayamadı…”** ya da **“hasarlı”** uyarısı mı çıktı? [Çözümü aşağıda](#apple-doğrulayamadı-uyarısı).
+
 macOS 15 veya sonrası gerekir. Apple Silicon ve Intel Mac'lerde çalışır.
+
+## “Apple doğrulayamadı…” uyarısı
+
+SystemPulse'ı ilk açtığınızda macOS şuna benzer bir uyarı gösterebilir:
+
+> **“SystemPulse” açılmadı.** Apple, “SystemPulse” uygulamasının Mac'inize zarar verebilecek veya gizliliğinizi tehlikeye atabilecek kötü amaçlı yazılım içermediğini doğrulayamadı.
+
+ya da bazı Mac'lerde **“SystemPulse” hasarlı ve açılamıyor** der.
+
+Bu, uygulamanın zararlı olduğu anlamına **gelmez**. macOS bu uyarıyı Apple tarafından onaylanmamış (notarize edilmemiş) her uygulamada gösterir; onay ücretli Apple Developer hesabı ister. SystemPulse açık kaynaklıdır: kodun her satırını burada okuyabilir ya da kendiniz derleyebilirsiniz.
+
+**Homebrew** ile kurduğunuzda da aynısı olur: Homebrew indirdiği uygulamayı aynı şekilde işaretler ve bu denetimi atlama seçeneği artık yok. Çözüm aşağıdakiyle aynı.
+
+**Bir kez çözmeniz yeterli:**
+
+1. **Bitti**'ye tıklayın (*Çöp Kutusu'na Taşı*'ya değil).
+2. **Sistem Ayarları → Gizlilik ve Güvenlik**'i açın, **Güvenlik** bölümüne kaydırın ve SystemPulse'ın yanındaki **Yine de Aç**'a tıklayın. Düğme, uygulamayı açmayı denedikten sonra yaklaşık bir saat görünür.
+3. Parolanızı girin ve yeniden **Yine de Aç**'a tıklayın.
+
+**Ya da Terminal'de** (*hasarlı* uyarısını da çözer):
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/SystemPulse.app"
+```
+
+Bundan sonra uygulama normal açılır; güncellemeler de uyarı çıkmadan çalışır.
 
 ## Nasıl kullanılır
 

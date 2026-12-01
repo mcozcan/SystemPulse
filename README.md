@@ -114,7 +114,35 @@ Prefer Terminal? This one line does the same as steps 3 and 4:
 xattr -dr com.apple.quarantine /Applications/SystemPulse.app
 ```
 
+Seeing **“Apple could not verify…”** or **“is damaged”**? See [the fix below](#apple-could-not-verify-warning).
+
 Requires macOS 15 or later. Works on Apple Silicon and Intel Macs.
+
+## “Apple could not verify…” warning
+
+The first time you open SystemPulse, macOS may say:
+
+> **“SystemPulse” Not Opened.** Apple could not verify “SystemPulse” is free of malware that may harm your Mac or compromise your privacy.
+
+or, on some Macs, that **“SystemPulse” is damaged and can't be opened**.
+
+This does **not** mean the app is harmful. macOS shows it for every app that is not notarized by Apple (notarization needs a paid Apple Developer account). SystemPulse is open source: you can read every line here, or build it yourself (see *Build from source*).
+
+This also happens when you install with **Homebrew**: Homebrew marks downloaded apps the same way, and it no longer has an option to skip the check. The fix below is the same.
+
+**Fix it once, either way:**
+
+1. Click **Done** (not *Move to Trash*).
+2. Open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to SystemPulse. The button shows up for about an hour after you tried to open the app.
+3. Enter your password and click **Open Anyway** again.
+
+**Or in Terminal** (also fixes the *damaged* message):
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/SystemPulse.app"
+```
+
+After that the app opens normally, and updates keep working without the warning.
 
 ## How to use it
 
