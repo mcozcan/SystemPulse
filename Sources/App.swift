@@ -1672,7 +1672,6 @@ struct MenuBarLabel: View {
             }
             if ProcessInfo.processInfo.environment["SNAPSHOT"] != nil { openWindow(id: "settings") }   // debug capture
             if ProcessInfo.processInfo.environment["SNAPSHOT_TOOLS"] != nil {
-                Cleaner.shared.scan(); openWindow(id: "cleanup")
                 StartupManager.shared.refresh(); openWindow(id: "startup")
             }
         }
@@ -1839,13 +1838,6 @@ struct SystemPulseApp: App {
                 .preferredColorScheme(.dark)
         }
         .windowResizability(.contentSize)
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
-
-        Window(L("Disk cleanup"), id: "cleanup") {
-            CleanupView().preferredColorScheme(.dark)
-        }
-        .defaultSize(width: 620, height: 640)
         .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)
 

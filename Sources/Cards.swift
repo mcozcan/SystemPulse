@@ -217,20 +217,28 @@ struct CreditLink: View {
 
 let byteBroomURL = URL(string: "https://github.com/mcozcan/ByteBroom")!
 
+/// ByteBroom's app icon (bundled as ByteBroom.png).
+struct ByteBroomIcon: View {
+    let size: CGFloat
+    var body: some View {
+        Group {
+            if let img = Bundle.main.image(forResource: "ByteBroom") {
+                Image(nsImage: img).resizable().interpolation(.high)
+            } else {
+                Image(systemName: "sparkles").font(.system(size: size * 0.5)).foregroundStyle(Palette.disk[0])
+            }
+        }
+        .frame(width: size, height: size)
+    }
+}
+
 /// ByteBroom, the same maker's disk cleaner (large files, junk, duplicates) for Mac, Windows and Linux.
 struct ByteBroomPromo: View {
     @ObservedObject private var settings = MenuBarSettings.shared
     var body: some View {
         Link(destination: byteBroomURL) {
             HStack(spacing: 12) {
-                Group {
-                    if let img = Bundle.main.image(forResource: "ByteBroom") {
-                        Image(nsImage: img).resizable().interpolation(.high)
-                    } else {
-                        Image(systemName: "sparkles").font(.system(size: 20)).foregroundStyle(Palette.disk[0])
-                    }
-                }
-                .frame(width: 38, height: 38)
+                ByteBroomIcon(size: 38)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("ByteBroom").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                     Text(L("Find large files, junk and duplicates and free up disk space. Free, for Mac, Windows and Linux."))

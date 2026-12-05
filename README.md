@@ -53,7 +53,7 @@
 | **Disk** | Used and free space |
 | **Network** | Download and upload speed, totals since boot |
 | **Open apps** | Every running app with its icon and memory use, closed with one click |
-| **Disk cleanup** | App caches, logs, old installers, Xcode data and files over 500 MB; review, then move to the Trash |
+| **Disk cleanup** | One click to [ByteBroom](https://github.com/mcozcan/ByteBroom), the free disk cleaner for large files, junk and duplicates (opens it if installed) |
 | **Startup items** | Apps that open at login and background helpers, each with an on/off switch |
 | **Top processes** | The eight heaviest apps, by CPU or by memory |
 | **Temperatures** | Processor, GPU, SSD and battery, in degrees (Apple Silicon) |
@@ -154,7 +154,7 @@ After that the app opens normally, and updates keep working without the warning.
 - **Get alerts:** in Settings, turn on **Send notifications** and set your own limits for processor load, temperature and free disk space. A full-memory warning is included.
 - **Start with your Mac:** in Settings, turn on **Open SystemPulse at login**.
 - **Stay up to date:** SystemPulse checks for a new version at launch and every 6 hours, installs it by itself and reopens. Turn off **Install updates automatically** in Settings and an **Update** button appears at the top right of the window (and a ↓ mark in the menu bar) instead.
-- **Free up space:** click **Scan** on the **Disk cleanup** card, tick what to remove and click **Clean Up**. You choose between Move to Trash and Delete Permanently.
+- **Free up space:** click **Open ByteBroom** (or **Get ByteBroom**) on the **Disk cleanup** card. Cleaning is done by ByteBroom, SystemPulse's sister app.
 - **Control what starts with your Mac:** click **Manage…** on the **Startup items** card. Every app that opens at login and every background helper has an on/off switch. Switching one off never uninstalls it, and you can switch it back on any time.
 - **Close an app:** click **×** next to it in **Open apps** or **Top processes**, then choose **Quit** or **Force Quit**.
 - **Sort processes:** use the **CPU / Memory** switch on the Top processes card.
@@ -198,7 +198,7 @@ The build picks up every `.lproj` folder automatically.
 | `Sources/App.swift` | Readers, model and the main views (SwiftUI and Swift Charts) |
 | `Sources/Cards.swift` | Battery, disk and connection cards, settings window |
 | `Sources/RunningApps.swift` | Open apps list |
-| `Sources/Cleanup.swift` | Disk cleanup |
+| `Sources/Cleanup.swift` | Disk cleanup card that opens ByteBroom |
 | `Sources/Startup.swift` | Startup items |
 | `Sources/Sensors.swift` | Fans, disk throughput, battery and connection readers |
 | `Sources/Alerts.swift` | Threshold notifications |
@@ -211,13 +211,13 @@ The build picks up every `.lproj` folder automatically.
 
 ## Privacy
 
-SystemPulse reads everything locally from macOS and collects nothing. Its only network request asks GitHub for the latest release, at launch and every 6 hours, to check for updates. Disk cleanup and startup items work entirely on your Mac.
+SystemPulse reads everything locally from macOS and collects nothing. Its only network request asks GitHub for the latest release, at launch and every 6 hours, to check for updates. Startup items work entirely on your Mac.
 
 ## More from mcozcan.com
 
 <a href="https://github.com/mcozcan/ByteBroom"><img src="assets/bytebroom.png" alt="ByteBroom icon" width="72" align="left"></a>
 
-**[ByteBroom](https://github.com/mcozcan/ByteBroom): free disk cleaner for Mac, Windows and Linux.** Finds the largest files and folders, caches, logs, temp files and duplicate files, and frees up space in a few clicks. Goes further than SystemPulse's disk cleanup: any folder or disk, file-type filters and a real duplicate finder.
+**[ByteBroom](https://github.com/mcozcan/ByteBroom): free disk cleaner for Mac, Windows and Linux.** Finds the largest files and folders, caches, logs, temp files and duplicate files, and frees up space in a few clicks. The **Disk cleanup** card in SystemPulse opens it for you.
 
 <br clear="left">
 
