@@ -213,6 +213,45 @@ struct CreditLink: View {
     }
 }
 
+// MARK: - Sister app
+
+let byteBroomURL = URL(string: "https://github.com/mcozcan/ByteBroom")!
+
+/// ByteBroom, the same maker's disk cleaner (large files, junk, duplicates) for Mac, Windows and Linux.
+struct ByteBroomPromo: View {
+    @ObservedObject private var settings = MenuBarSettings.shared
+    var body: some View {
+        Link(destination: byteBroomURL) {
+            HStack(spacing: 12) {
+                Group {
+                    if let img = Bundle.main.image(forResource: "ByteBroom") {
+                        Image(nsImage: img).resizable().interpolation(.high)
+                    } else {
+                        Image(systemName: "sparkles").font(.system(size: 20)).foregroundStyle(Palette.disk[0])
+                    }
+                }
+                .frame(width: 38, height: 38)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("ByteBroom").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                    Text(L("Find large files, junk and duplicates and free up disk space. Free, for Mac, Windows and Linux."))
+                        .font(.system(size: 11)).foregroundStyle(Palette.textDim)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                HStack(spacing: 4) {
+                    Text(L("Get it"))
+                    Image(systemName: "arrow.up.right").font(.system(size: 9, weight: .bold))
+                }
+                .font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Palette.cpu[0])
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(byteBroomURL.absoluteString)
+        .id(settings.language)
+    }
+}
+
 // MARK: - Settings window
 
 struct SettingsSection<Content: View>: View {
@@ -320,6 +359,10 @@ struct SettingsView: View {
                         }
                     }
                     if let text = updateStatus { hint(text) }
+                }
+
+                SettingsSection(L("More from %@", creditName)) {
+                    ByteBroomPromo()
                 }
 
                 HStack {

@@ -175,3 +175,9 @@
 "Xcode data" = "Datos de Xcode";
 "macOS may ask for access to Desktop, Documents and Downloads while scanning." = "Durante el análisis, macOS puede pedir acceso a Escritorio, Documentos y Descargas.";
 "System services" = "Servicios del sistema";
+
+/* Sister app (ByteBroom) */
+"More from %@" = "Más de %@";
+"Find large files, junk and duplicates and free up disk space. Free, for Mac, Windows and Linux." = "Encuentra archivos grandes, basura y duplicados y libera espacio. Gratis, para Mac, Windows y Linux.";
+"Get it" = "Obtener";
+"Deeper cleanup: ByteBroom" = "Limpieza a fondo: ByteBroom";

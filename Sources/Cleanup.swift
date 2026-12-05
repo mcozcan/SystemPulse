@@ -246,14 +246,34 @@ struct CleanupCard: View {
             }
             .font(.system(size: 12)).foregroundStyle(Palette.textDim)
             Spacer(minLength: 0)
-            Button {
-                if !cleaner.scanned { cleaner.scan() }
-                openWindow(id: "cleanup")
-                NSApp.activate(ignoringOtherApps: true)
-            } label: {
-                Label(cleaner.scanned ? L("Review…") : L("Scan"), systemImage: "magnifyingglass")
+            HStack(spacing: 10) {
+                Button {
+                    if !cleaner.scanned { cleaner.scan() }
+                    openWindow(id: "cleanup")
+                    NSApp.activate(ignoringOtherApps: true)
+                } label: {
+                    Label(cleaner.scanned ? L("Review…") : L("Scan"), systemImage: "magnifyingglass")
+                }
+                .controlSize(.small)
+                Spacer(minLength: 0)
+                Link(destination: byteBroomURL) {
+                    // Falls back to the bare name when the card is narrow.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 3) {
+                            Text(L("Deeper cleanup: ByteBroom"))
+                            Image(systemName: "arrow.up.right").font(.system(size: 8, weight: .bold))
+                        }
+                        HStack(spacing: 3) {
+                            Text("ByteBroom")
+                            Image(systemName: "arrow.up.right").font(.system(size: 8, weight: .bold))
+                        }
+                    }
+                    .font(.system(size: 11, weight: .medium)).foregroundStyle(Palette.cpu[0].opacity(0.9))
+                    .lineLimit(1)
+                }
+                .buttonStyle(.plain)
+                .help(byteBroomURL.absoluteString)
             }
-            .controlSize(.small)
         }
         .card()
     }
@@ -288,6 +308,9 @@ struct CleanupView: View {
                             let list = cleaner.items(in: category)
                             if !list.isEmpty { section(category, list) }
                         }
+                    }
+                    if !cleaner.scanning {
+                        ByteBroomPromo().card(padding: 14).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.horizontal, 18).padding(.bottom, 12)

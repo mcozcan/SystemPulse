@@ -49,7 +49,7 @@
 | **Ağ** | İndirme ve yükleme hızı, açılıştan beri toplam |
 | **Açık uygulamalar** | Çalışan her uygulama, simgesi ve kullandığı bellekle; tek tıkla kapatılır |
 | **Disk temizliği** | Uygulama önbellekleri, günlükler, eski kurulum dosyaları, Xcode verileri ve 500 MB üstü dosyalar; inceleyip Çöp Kutusu'na atarsınız |
-| **Açılışta başlayanlar** | Oturum açınca açılan uygulamalar ve arka plan yardımcıları; her birinin kapatma anahtarı var |
+| **Açılışta başlayanlar** | Oturum açınca açılan uygulamalar ve arka plan yardımcıları; her birinin aç/kapa anahtarı var |
 | **En çok kullananlar** | İşlemciyi veya belleği en çok kullanan sekiz uygulama |
 | **Sıcaklıklar** | İşlemci, GPU, SSD ve pil, derece olarak (Apple Silicon) |
 | **Pil** | Şarj, kalan süre, güç tüketimi, sıcaklık, döngü sayısı |
@@ -150,7 +150,7 @@ Bundan sonra uygulama normal açılır; güncellemeler de uyarı çıkmadan çal
 - **Mac ile birlikte başlatmak:** Ayarlar'da **Oturum açılınca SystemPulse'ı başlat**'ı açın.
 - **Güncel kalmak:** SystemPulse açılışta ve 6 saatte bir yeni sürüme bakar, varsa kendisi yükleyip yeniden açılır. Ayarlar'da **Güncellemeleri otomatik yükle**'yi kapatırsanız bunun yerine pencerenin sağ üstünde **Güncelle** düğmesi (menü çubuğunda da ↓ işareti) çıkar.
 - **Yer açmak:** **Disk temizliği** kartında **Tara**'ya tıklayın, kaldırılacakları işaretleyip **Temizle**'ye basın. Çöp Kutusu'na taşımak ya da kalıcı silmek arasında siz seçersiniz.
-- **Mac ile başlayanları yönetmek:** **Açılışta başlayanlar** kartında **Yönet…**'e tıklayın. Arka plan yardımcılarını kapatın ya da uygulamaları oturum açılışından çıkarın.
+- **Mac ile başlayanları yönetmek:** **Açılışta başlayanlar** kartında **Yönet…**'e tıklayın. Oturum açınca açılan her uygulamanın ve her arka plan yardımcısının aç/kapa anahtarı var. Kapatmak hiçbir şeyi kaldırmaz, istediğiniz zaman geri açabilirsiniz.
 - **Uygulama kapatmak:** "Açık uygulamalar" ya da "En çok kullananlar"da yanındaki **×** düğmesine tıklayıp **Çık** ya da **Zorla Kapat**'ı seçin.
 - **Uygulamaları sıralamak:** "En çok kullananlar" kartındaki **CPU / Bellek** düğmesini kullanın.
 - **Çıkmak:** Menü çubuğundaki öğeye tıklayıp **Çık**'ı seçin. Yalnızca pencereyi kapatırsanız SystemPulse menü çubuğunda çalışmaya devam eder.
@@ -171,6 +171,14 @@ cd SystemPulse
 ## Gizlilik
 
 SystemPulse bütün verileri macOS'tan yerel olarak okur. Hiçbir veri toplamaz. Tek ağ isteği, güncelleme kontrolü için açılışta ve 6 saatte bir GitHub'dan son sürümü sormaktır. Disk temizliği ve açılışta başlayanlar tamamen Mac'inizde çalışır.
+
+## mcozcan.com'un diğer uygulamaları
+
+<a href="https://github.com/mcozcan/ByteBroom"><img src="assets/bytebroom.png" alt="ByteBroom simgesi" width="72" align="left"></a>
+
+**[ByteBroom](https://github.com/mcozcan/ByteBroom): Mac, Windows ve Linux için ücretsiz disk temizleyici.** En büyük dosya ve klasörleri, önbellekleri, kayıtları, geçici dosyaları ve kopya dosyaları bulur, birkaç tıkla yer açar. SystemPulse'ın disk temizliğinden daha kapsamlıdır: istediğiniz klasör ya da disk, dosya türü süzgeçleri ve gerçek bir kopya dosya bulucu.
+
+<br clear="left">
 
 ---
 

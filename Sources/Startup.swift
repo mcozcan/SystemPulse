@@ -1,5 +1,5 @@
 // What starts with the Mac: login items (apps that open at login) and background
-// launch agents/daemons. Login items can be removed; agents can be turned off and on.
+// launch agents/daemons. Login items and agents can be turned off and back on.
 import SwiftUI
 import AppKit
 
@@ -55,7 +55,14 @@ final class StartupManager: ObservableObject {
 
     /// Agents: `launchctl disable` keeps it off at next login, `bootout` stops it now. Both are per user
     /// and can be undone with the same switch.
+    /// Login items: macOS has no "off" state for them, so switching off removes the login item and
+    /// remembers it here; switching on adds it back.
     func setEnabled(_ item: StartupItem, _ on: Bool) {
+        if item.kind == .loginItem {
+            setLoginItem(item, on)
+            refresh()
+            return
+        }
         guard item.kind == .agent else { return }
         if on {
             launchctl(["enable", "\(domain)/\(item.id)"])
@@ -67,20 +74,24 @@ final class StartupManager: ObservableObject {
         refresh()
     }
 
-    /// Login items: removed from the list in System Settings → General → Login Items.
-    func remove(_ item: StartupItem) {
-        guard item.kind == .loginItem else { return }
-        let alert = NSAlert()
-        alert.messageText = L("Stop opening “%@” at login?", item.name)
-        alert.informativeText = L("The app stays installed. You can add it again in System Settings → General → Login Items.")
-        alert.addButton(withTitle: L("Remove"))
-        alert.addButton(withTitle: L("Cancel"))
-        guard alert.runModal() == .alertFirstButtonReturn else { return }
-        let name = item.name.replacingOccurrences(of: "\"", with: "\\\"")
+    /// Login items switched off in SystemPulse: [name, path] pairs, so they can be switched back on.
+    private static let offKey = "startup.offLoginItems"
+    private var offLoginItems: [[String]] {
+        get { UserDefaults.standard.array(forKey: Self.offKey) as? [[String]] ?? [] }
+        set { UserDefaults.standard.set(newValue, forKey: Self.offKey) }
+    }
+
+    private func setLoginItem(_ item: StartupItem, _ on: Bool) {
+        func quoted(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\"" }
+        let source = on
+            ? "tell application \"System Events\" to make login item at end with properties {path:\(quoted(item.detail)), hidden:false}"
+            : "tell application \"System Events\" to delete login item \(quoted(item.name))"
         var error: NSDictionary?
-        NSAppleScript(source: "tell application \"System Events\" to delete login item \"\(name)\"")?.executeAndReturnError(&error)
-        if error != nil { openLoginItemsSettings() }
-        refresh()
+        NSAppleScript(source: source)?.executeAndReturnError(&error)
+        if error != nil { openLoginItemsSettings(); return }
+        var off = offLoginItems.filter { $0.count == 2 && $0[1] != item.detail }
+        if !on { off.append([item.name, item.detail]) }
+        offLoginItems = off
     }
 
     func openLoginItemsSettings() {
@@ -119,7 +130,16 @@ final class StartupManager: ObservableObject {
                                    icon: path.isEmpty ? nil : NSWorkspace.shared.icon(forFile: path),
                                    plist: nil, enabled: true, running: false))
         }
-        return out
+        return out + switchedOffLoginItems(excluding: Set(out.map(\.detail)))
+    }
+
+    /// Login items this app switched off, while their app is still installed.
+    private func switchedOffLoginItems(excluding present: Set<String>) -> [StartupItem] {
+        offLoginItems.compactMap { pair in
+            guard pair.count == 2, !present.contains(pair[1]), FileManager.default.fileExists(atPath: pair[1]) else { return nil }
+            return StartupItem(id: "login:" + pair[1], name: pair[0], detail: pair[1], kind: .loginItem,
+                               icon: NSWorkspace.shared.icon(forFile: pair[1]), plist: nil, enabled: false, running: false)
+        }
     }
 
     private func readJobs(in folder: URL, kind: StartupItem.Kind, disabled: Set<String>, running: Set<String>) -> [StartupItem] {
@@ -306,9 +326,7 @@ struct StartupView: View {
             Button { manager.reveal(item) } label: { Image(systemName: "magnifyingglass") }
                 .buttonStyle(.plain).foregroundStyle(.white.opacity(0.45)).help(L("Show in Finder"))
             switch item.kind {
-            case .loginItem:
-                Button(L("Remove")) { manager.remove(item) }.controlSize(.small)
-            case .agent:
+            case .loginItem, .agent:
                 Toggle("", isOn: Binding(get: { item.enabled }, set: { manager.setEnabled(item, $0) }))
                     .labelsHidden().toggleStyle(.switch).controlSize(.mini)
             case .daemon:

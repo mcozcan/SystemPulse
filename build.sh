@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 NAME="SystemPulse"
 BUNDLE_ID="com.mcozcan.systempulse"
-VERSION="1.3.0"
-BUILD_NUMBER="4"
+VERSION="1.4.0"
+BUILD_NUMBER="5"
 MIN_MACOS="15.0"
 
 OUT="build"
@@ -39,6 +39,7 @@ for s in 16 32 128 256 512; do
     sips -z $((s*2)) $((s*2)) assets/icon_1024.png --out "$ICONSET/icon_${s}x${s}@2x.png" >/dev/null
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+cp assets/bytebroom.png "$APP/Contents/Resources/ByteBroom.png"   # sister app, shown in Settings and Disk cleanup
 
 echo "→ Localizations…"
 LANGS=""
